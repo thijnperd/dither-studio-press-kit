@@ -4,9 +4,9 @@ The launch film for [Dither Studio](https://github.com/thijnperd/dither-studio),
 and the page that shows it off. Static files only: no build step, no package
 manager, no server. GitHub Pages serves this folder as it is.
 
-**Live:** https://thijnperd.github.io/Dither-studio_publicity/
+**Live:** https://thijnperd.github.io/dither-studio-press-kit/
 
-**Repo name:** the site still lives in `Dither-studio_publicity` so its Pages URL keeps working. `dither-studio-press-kit` is the cleaner name to move to: it names the launch film, the browser demo and the proof catalogue, and it plays on the app's own press.
+**Repo name:** the site lives in `dither-studio-press-kit`, the name that plays on the app's own press: it names the launch film, the browser demo and the proof catalogue.
 
 The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5` and neon yellow `#EDFF45`. The film and feature plates run as blue duotone, the console features sit on a pale sheet, and the proof sheet keeps its full-colour plates with neon registration offsets. Little Pierre, the blue painter, is the new mascot; the page closes with him on ice paper and the share cards use the same blue duotone.
 

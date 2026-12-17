@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var REPO = 'thijnperd/Dither-studio_publicity';
+  var REPO = 'thijnperd/dither-studio-press-kit';
   var DIR = 'examples';
   var IMAGE = /\.(avif|gif|jpe?g|png|webp)$/i;
   var VIDEO = /\.(mp4|mov|webm)$/i;
