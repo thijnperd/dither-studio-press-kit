@@ -6,12 +6,16 @@ manager, no server. GitHub Pages serves this folder as it is.
 
 **Live:** https://thijnperd.github.io/Dither-studio_publicity/
 
+**Repo name:** the site still lives in `Dither-studio_publicity` so its Pages URL keeps working. `dither-studio-press-kit` is the cleaner name to move to: it names the launch film, the browser demo and the proof catalogue, and it plays on the app's own press.
+
+The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5` and neon yellow `#EDFF45`. The film and feature plates run as blue duotone, the console features sit on a pale sheet, and the proof sheet keeps its full-colour plates with neon registration offsets. Little Pierre, the blue painter, is the new mascot; the page closes with him on ice paper and the share cards use the same blue duotone.
+
 ## What is here
 
 | Path | What it is |
 |---|---|
 | `index.html` | The page: the poster-first film, the on-demand web demo, the Layers &amp; Object Detection and feature plates, the 24-package plugin catalogue, the proof shelf and inline examples library, the native `<dialog>` proof lightbox, the offline ledger, the installation sheet and the 1.0.2 download band |
-| `style.css` | The film's own palette, to the hex: ground `#0B0D12`, press `#121722`, lapis `#7E93BE`, ivory `#EFEADF`; also the paper proof sheet, the specimen-wall examples, the mobile menu, the pixelated cursor loupe, the native `<dialog>` lightbox and the ivory installation notes |
+| `style.css` | The site's palette, to the hex: cobalt ground `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5`, neon yellow `#EDFF45`; also the pale feature sheet with blue-duotone console plates, the proof sheet, the specimen-wall examples, the mobile menu, the pixelated cursor loupe, the native `<dialog>` lightbox and the installation notes |
 | `site.js` | The scroll stage and its two-stage deferred film (`intro` then `rest`), the scrollspy section state, the scroll reveals, the GSAP layer, the mobile menu, the stored reduce-motion switch, the pixelated proof loupe, the rail's arrow controls and live count, the native `<dialog>` proof lightbox, and the loader that opens the existing web demo on request |
 | `assets/mark-64.png` | The film's mark, the God from *The Creation of Adam*, at 64 px: the masthead logo, in the rounded tile the close card gives it |
 | `assets/mark-192.png` | The same mark at 192 px, as the Apple touch icon |
@@ -20,16 +24,17 @@ manager, no server. GitHub Pages serves this folder as it is.
 | `assets/film-phone-scrub.mp4` | The portrait cut for phones. 40 s, 720 × 1280, h264, 24 fps, 8.1 MB, keyed every 12 frames. The 1080 × 1920 master is rendered from `mograph-phone.html` with `--phone` |
 | `assets/film-intro-scrub.mp4` | The landscape film's opening eight seconds on their own: 1280 × 720, h264, 24 fps, 448 KB (5% of the full encode), keyed every 12 frames. This is what the first scroll asks for |
 | `assets/film-phone-intro-scrub.mp4` | The same opening for a portrait stage: 720 × 1280, 321 KB, keyed every 12 frames |
-| `assets/poster.jpg` | Its landscape poster frame, used as the `og:image` and as the stage's first frame |
+| `assets/poster.jpg` | Its landscape poster frame, used as the stage's first frame |
+| `assets/og.jpg` | The 1200 × 630 blue duotone share card for `og:image` and `twitter:image`: *The Creation of Adam* in cobalt, ice and neon, with the line “Let there be pixels.” |
 | `assets/film-phone-poster.jpg` | The portrait poster, used by a portrait stage and its still fallback |
 | `assets/shot-webdemo.png` | The v1.0.2 web demo's console at 1440 × 900, used as its poster and framed shot |
 | `assets/shot-layers.png` | The v1.0.2 desktop window in Layers &amp; Object Detection mode at 2010 × 1323 |
 | `assets/shot-console.png`, `assets/shot-text.png`, `assets/shot-mono.png`, `assets/shot-video.png` | Real captures of the v1.0.2 desktop window across Press, Type, Ink and Animate the Still |
 | `assets/proof-*.png` | Proofs from the app's own engine |
-| `404.html` | The missing-plate not-found page: giant misregistered 404, dark proof frame, paper notes |
-| `404.css` | The 404's paper styles and its pixelated pointer loupe |
+| `assets/Mascot/` | Little Pierre, the new mascot: `mascot-dither-studio-dithered.png` (760 × 960, dithered in blue) and `mascot-undithered-peeking.png` (2720 × 1530, the undithered painter peeking over the bottom edge), both transparent PNGs and both shown in the Little Pierre band |
+| `404.html` | The missing-plate not-found page: giant ice 404 on cobalt, neon misregistration, blue proof frame, notes |
+| `404.css` | The 404's blue styles and its pixelated pointer loupe |
 | `examples/` | The shelf's 33 files, `manifest.json`, `captions.json` and the local-first + GitHub-merged loader; `examples/index.html` redirects old links to `#examples` |
-| `mascot/` | Mote's unlisted character file and downloadable SVG/PNG plates (`noindex, nofollow, noarchive`, and not linked from the public pages) |
 
 ## How the page works
 
@@ -73,9 +78,9 @@ manager, no server. GitHub Pages serves this folder as it is.
     -c:v libx264 -preset slow -crf 32 -g 12 -keyint_min 12 \
     -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart assets/film-phone-scrub.mp4
   ```
-- **The proof sheet is the second room.** After the dark film, the page turns to
-  ivory paper: oversized catalogue numbers and a sideways rail of six curated
-  proofs with hard lapis offsets. Each proof opens in a native `<dialog>`
+- **The proof sheet is the second room.** After the blue film and the pale
+  feature sheet, the proofs print on ice paper: oversized catalogue numbers and
+  a sideways rail of six curated proofs with hard neon offsets. Each proof opens in a native `<dialog>`
   lightbox with `1:1 pixels` nearest-neighbour zoom, previous/next navigation,
   light-dismiss (`closedby="any"` with pointer-bounds fallback), and a raw file
   link. A pixelated cursor loupe follows a fine pointer over the curated rail.
@@ -88,20 +93,22 @@ manager, no server. GitHub Pages serves this folder as it is.
   the background when online. Every plate opens in the shared `<dialog>`
   lightbox while keeping its raw file URL for new-tab or middle-click opening;
   `examples/index.html` redirects old links to `#examples`.
-- **The last act is a product file, not another essay.** The page returns to the
-  dark console for a zero ledger: no accounts, no uploads, no tracking. Then
-  the installation notes print on ivory paper, set as a numbered sheet with the
+- **The last act is a product file, not another essay.** The page returns to
+  cobalt blue for a zero ledger: no accounts, no uploads, no tracking. Then
+  the installation notes print on ice paper, set as a numbered sheet with the
   build caveats, SHA-256 update verification and file sizes. The closing
-  download band carries the 1.0.2 download, release notes link, and a one-line
-  byline closes the page.
+  download band carries the 1.0.2 download and release notes link. Little
+  Pierre, the painter in the shop, closes the sheet: a dithered plate sits
+  beside the copy, and the undithered Little Pierre peeks over the bottom edge.
+  A one-line byline closes the page.
 - **The counts** above the shelf match the engine and desktop catalogues: 47
   algorithms (including No dither), 30 built-in palettes (plus 25 inspired
   palettes across five installable packs), 25 effects (16 built-in plus 9
   plugin effects), 13 tone maps, 25 built-in presets (plus 23 pack recipes),
   and 24 bundled plugin packages.
 - **The 404 carries the same print-room idea.** A missing plate is a blank
-  sheet: a misregistered 404, a dark proof frame, a paper note and one way back.
-  It is public and `noindex`, and it does not link to the unlisted character file.
+  sheet: a misregistered ice 404, a blue proof frame, a note and one way back.
+  It is public and `noindex`.
 - **The web demo is the real app.** The demo section opens the web build from
   <https://thijnperd.github.io/dither-studio/> in an iframe when *Start the
   press* is used on a wide screen. The frame adds `?embed=1`, so the console
@@ -128,7 +135,8 @@ manager, no server. GitHub Pages serves this folder as it is.
 
 GSAP and ScrollTrigger come from jsDelivr; everything else is local. There are
 no cookies, no analytics and no third-party fonts. Body copy is set in Instrument
-Sans; labels, captions and data use IBM Plex Mono.
+Sans, navigation and buttons use Oswald, and labels, captions and data use IBM
+Plex Mono.
 
 ## Copy and design checks
 
@@ -145,7 +153,7 @@ npx impeccable detect --json index.html 404.html
 ```
 
 The copy scanner flags only deliberate design elements: the paper dot texture
-on 404 and Mascot, display tracking read as "full-sentence headline", the
+on 404, display tracking read as "full-sentence headline", the
 circular loupe and toggle thumb radii, and the mono face used for labels and
 data. The three gradient exceptions already carry scoped ignore comments in
 `style.css`: the spotlight over the film, the scrim beneath the type and the
@@ -153,8 +161,8 @@ demo veil.
 
 `impeccable` exits 0 with zero contrast or text-size warnings and only the
 waived `hard-offset-shadow` advisories on `index.html` and `404.html`: those
-are the proof sheet's lapis registration offsets, kept on purpose rather than
-neutralised. The brand faces, cream paper and clamp-padding waivers live in
+are the proof sheet's neon registration offsets, kept on purpose rather than
+neutralised. The brand faces, ice paper and clamp-padding waivers live in
 `.impeccable/config.json`.
 
 ## The copy, and why it reads like this
@@ -258,10 +266,10 @@ click-to-inspect in the shared `<dialog>` lightbox. GitHub refuses files over
 
 ## Type
 
-Instrument Serif for display, Instrument Sans for text, IBM Plex Mono for labels
-and data. All three are OFL and live in `assets/fonts/` with their licence
-files, so the page fetches no font from a third party. The stylesheet points at
-them with `@font-face`, which is also why the site still works from a local
-folder.
+Instrument Serif for display, Instrument Sans for text, Oswald for condensed
+uppercase navigation, buttons and labels, and IBM Plex Mono for data. All four
+are OFL and live in `assets/fonts/` with their licence files, so the page
+fetches no font from a third party. The stylesheet points at them with
+`@font-face`, which is also why the site still works from a local folder.
 
 More tools at [thijnperd.github.io](https://thijnperd.github.io/).
