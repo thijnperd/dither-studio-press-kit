@@ -171,19 +171,6 @@
 
   <div class="paper-band">
 
-  <div class="pierre-marquee pierre-marquee--paper" aria-hidden="true">
-    <div class="pierre-marquee__track" data-pierre-marquee="forward">
-      <div class="pierre-marquee__group">
-        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
-        <span class="pierre-marquee__item">Mind the registration.</span>
-        <span class="pierre-marquee__item">One more proof.</span>
-        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
-        <span class="pierre-marquee__item">That edge has opinions.</span>
-        <span class="pierre-marquee__item">Clean pull.</span>
-      </div>
-    </div>
-  </div>
-
   <section class="demo" id="press" aria-labelledby="demo-title" data-demo data-state="idle" tabindex="-1">
     <div class="demo__head">
       <h2 id="demo-title" data-clip>Try the press before you take it.</h2>
@@ -330,7 +317,7 @@
         <p>Six selected proofs, every mark placed by the engine. Click any plate to inspect it at full size; <a href="#examples">the full shelf is below</a>.</p>
       </div>
       <button class="pierre-tap pierre-peek-tap pierre-tap--proofs" type="button" data-pierre="peek" aria-label="Poke Little Pierre, peeking over the proof shelf" title="Poke Little Pierre">
-        <span class="pierre-tap__crop"><img src="assets/Mascot/mascot-undithered-peeking.png" width="2720" height="1530" loading="lazy" decoding="async" alt=""></span>
+        <span class="pierre-tap__crop"><img src="assets/Mascot/mascot-peeking-dithered.png" width="2720" height="1536" loading="lazy" decoding="async" alt=""></span>
       </button>
       <div class="proofs__controls" data-rail-controls hidden>
         <button type="button" data-rail-prev aria-controls="proofs-rail" aria-label="Previous proof">←</button>
@@ -443,27 +430,11 @@
     </div>
   </section>
 
-  <div class="pierre-marquee pierre-marquee--between" aria-hidden="true">
-    <div class="pierre-marquee__track" data-pierre-marquee="reverse">
-      <div class="pierre-marquee__group">
-        <span class="pierre-marquee__item">One more proof.</span>
-        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
-        <span class="pierre-marquee__item">Every mark is a decision.</span>
-        <span class="pierre-marquee__item">Clean pull.</span>
-        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
-        <span class="pierre-marquee__item">Mind the registration.</span>
-      </div>
-    </div>
-  </div>
-
   <section class="facts" aria-labelledby="facts-title">
     <div class="facts__inner">
       <div class="facts__head">
         <h2 id="facts-title" class="facts__title" data-clip>No accounts.<br>No uploads.<br>No tracking.</h2>
         <p class="facts__lede" data-reveal>The installer is the whole press. It opens on your machine and saves to your disk.</p>
-        <button class="pierre-tap pierre-peek-tap pierre-tap--facts" type="button" data-pierre="peek" aria-label="Poke Little Pierre, peeking up in the zero ledger" title="Poke Little Pierre">
-          <span class="pierre-tap__crop"><img src="assets/Mascot/mascot-undithered-peeking.png" width="2720" height="1530" loading="lazy" decoding="async" alt=""></span>
-        </button>
       </div>
       <div class="facts__row">
         <div class="fact" data-reveal>
@@ -495,9 +466,6 @@
     <div class="asks__inner">
       <div class="asks__head">
         <h2 id="asks-title" data-clip>Before you install</h2>
-        <button class="pierre-tap pierre-tap--asks" type="button" data-pierre="dithered" aria-label="Poke Little Pierre, the painter beside the installation notes" title="Poke Little Pierre">
-          <img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">
-        </button>
       </div>
       <ol class="asks__list">
         <li data-reveal>
@@ -556,10 +524,10 @@
     </div>
     <figure class="pierre__peek">
       <div class="pierre__peek-crop">
-        <img src="assets/Mascot/mascot-undithered-peeking.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Little Pierre, undithered, peeking up from the bottom edge with his blue head and two white eyes.">
+        <img src="assets/Mascot/mascot-peeking-dithered.png" width="2720" height="1536" loading="lazy" decoding="async" alt="Little Pierre, dithered in blue inks, peeking up from the bottom edge with his blue head and two white eyes.">
         <button class="pierre__tap" type="button" data-pierre="peek" aria-label="Poke Little Pierre, peeking over the sheet" title="Poke Little Pierre"></button>
       </div>
-      <figcaption><b>Undithered.</b> Little Pierre peeks over the bottom of the sheet.</figcaption>
+      <figcaption><b>Peeking.</b> Little Pierre peeks over the bottom of the sheet, dithered in the same blue inks.</figcaption>
     </figure>
   </section>
 
@@ -607,14 +575,8 @@
   </div>
 </dialog>
 
-<div class="press-progress" data-press-progress aria-hidden="true"></div>
-<div class="pierre-splats" data-pierre-splats aria-hidden="true"></div>
 <div class="pierre-say" data-pierre-say aria-hidden="true"></div>
 <p class="visually-hidden" data-pierre-live aria-live="polite"></p>
-
-<button class="pierre-buddy" type="button" data-pierre="buddy" aria-label="Poke Little Pierre, the painter in the corner" title="Poke Little Pierre">
-  <img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">
-</button>
 
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>

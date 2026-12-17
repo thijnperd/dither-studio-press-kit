@@ -14,10 +14,10 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page: the poster-first film, the on-demand web demo, the Layers &amp; Object Detection and feature plates, the 24-package plugin catalogue, the proof shelf and inline examples library, the native `<dialog>` proof lightbox, the offline ledger, the installation sheet, the 1.0.2 download band, Little Pierre's poke spots and tickers, and the share-card meta tags |
-| `style.css` | The site's palette, to the hex: cobalt ground `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5`, neon yellow `#EDFF45`; also the pale feature sheet with blue-duotone console plates, the proof sheet, the specimen-wall examples, the mobile menu, the pixelated cursor loupe, the native `<dialog>` lightbox, the installation notes and the Little Pierre taps, tickers, corner badge, ink splats and speech bubble |
+| `index.html` | The page: the poster-first film, the on-demand web demo, the Layers &amp; Object Detection and feature plates, the 24-package plugin catalogue, the proof shelf and inline examples library, the native `<dialog>` proof lightbox, the offline ledger, the installation sheet, the 1.0.2 download band, Little Pierre's poke spots, and the share-card meta tags |
+| `style.css` | The site's palette, to the hex: cobalt ground `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5`, neon yellow `#EDFF45`; also the pale feature sheet with blue-duotone console plates, the proof sheet, the specimen-wall examples, the mobile menu, the pixelated cursor loupe, the native `<dialog>` lightbox, the installation notes and the Little Pierre taps and speech bubble |
 | `site.js` | The scroll stage and its two-stage deferred film (`intro` then `rest`), the scrollspy section state, the scroll reveals, the GSAP layer, the mobile menu, the stored reduce-motion switch, the pixelated proof loupe, the rail's arrow controls and live count, the native `<dialog>` proof lightbox, and the loader that opens the existing web demo on request |
-| `pierre.js` | Little Pierre's GSAP layer: idle ticks, the two tickers, the top progress rule, scroll beats for the demo window, proofs, stats, facts, plugins and plates, pointer flourishes, the corner badge's lean, and the poke reactions with ink splats and press-room lines |
+| `pierre.js` | Little Pierre's GSAP layer: gentle idle motion and the poke reactions with press-room lines |
 | `assets/mark-64.png` | The film's mark, the God from *The Creation of Adam*, at 64 px: the masthead logo, in the rounded tile the close card gives it |
 | `assets/mark-192.png` | The same mark at 192 px, as the Apple touch icon |
 | `assets/mark.svg` | The mark condensed to the 32 grid and one bit, as rect runs: the favicon and the tab icon |
@@ -32,7 +32,7 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
 | `assets/shot-layers.png` | The v1.0.2 desktop window in Layers &amp; Object Detection mode at 2010 × 1323 |
 | `assets/shot-console.png`, `assets/shot-text.png`, `assets/shot-mono.png`, `assets/shot-video.png` | Real captures of the v1.0.2 desktop window across Press, Type, Ink and Animate the Still |
 | `assets/proof-*.png` | Proofs from the app's own engine |
-| `assets/Mascot/` | Little Pierre, the new mascot: `mascot-dither-studio-dithered.png` (760 × 960, dithered in blue) and `mascot-undithered-peeking.png` (2720 × 1530, the undithered painter peeking over the bottom edge), both transparent PNGs, shown in the Little Pierre band and reused as poke buttons, ticker icons and the corner badge |
+| `assets/Mascot/` | Little Pierre, the new mascot: `mascot-dither-studio-dithered.png` (760 × 960, dithered in blue), `mascot-peeking-dithered.png` (2720 × 1536, the peeking painter dithered in the same blue inks) and `mascot-undithered-peeking.png` (2720 × 1530, the undithered source), all transparent PNGs, shown in the Little Pierre band and reused as poke buttons |
 | `404.html` | The missing-plate not-found page: giant ice 404 on cobalt, neon misregistration, blue proof frame, notes |
 | `404.css` | The 404's blue styles and its pixelated pointer loupe |
 | `examples/` | The shelf's 33 files, `manifest.json`, `captions.json` and the local-first + GitHub-merged loader; `examples/index.html` redirects old links to `#examples` |
@@ -100,7 +100,7 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
   build caveats, SHA-256 update verification and file sizes. The closing
   download band carries the 1.0.2 download and release notes link. Little
   Pierre, the painter in the shop, closes the sheet: a dithered plate sits
-  beside the copy, and the undithered Little Pierre peeks over the bottom edge.
+  beside the copy, and the dithered Little Pierre peeks over the bottom edge.
   A one-line byline closes the page.
 - **The counts** above the shelf match the engine and desktop catalogues: 47
   algorithms (including No dither), 30 built-in palettes (plus 25 inspired
@@ -126,14 +126,11 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
   leaves every caption in the flow. The choice survives a reload and is read in
   the head before the page paints; the switch reloads so the stage resets
   cleanly.
-- **Little Pierre is on the loose.** The painter peeks from the stage, the
-  claim, the proof shelf, the zero ledger, the installation notes and the
-  closing band, rides two tickers and sits in a corner badge that leans toward
-  the cursor. Every copy is a button: a poke makes him hop or duck, throws a
-  spray of ink and shows a press-room line, which is also announced through a
-  polite live region. The corner badge steps aside when the byline scrolls in.
-  With reduced motion or without GSAP the page stays still and a poke still
-  shows its line.
+- **Little Pierre sits in a few spots.** He peeks from the stage corner, the
+  claim, the proof shelf and the closing band. Every copy is a button: a poke
+  makes him hop or duck and shows a press-room line, which is also announced
+  through a polite live region. With reduced motion or without GSAP the page
+  stays still and a poke still shows its line.
 - **Phones get the portrait cut.** A portrait window pins the stage and scrubs
   `assets/film-phone-scrub.mp4`, so the paintings keep their composition instead
   of being cropped from a 16:9 frame. The portrait poster is the first frame
@@ -193,8 +190,8 @@ The rules are Emil Kowalski's ([emilkowal.ski](https://emilkowal.ski), the
   the pointer demonstration and the press feedback do; scroll-triggered fades on
   every heading do not, so they were removed, along with the counting numbers.
 - The words never wait on animation. The Little Pierre layer adds GSAP idle
-  ticks, tickers, scroll beats and poke reactions, but every heading and
-  paragraph stays readable even if GSAP or ScrollTrigger never arrives.
+  motion and poke reactions, but every heading and paragraph stays readable
+  even if GSAP never arrives.
 - Under 300 ms for interface motion: presses 120–160 ms, section jumps 600 ms
   because they are navigation.
 - Strong curves, not the built-in easings: `cubic-bezier(0.23, 1, 0.32, 1)` for
@@ -252,11 +249,9 @@ film's own mark is in the masthead and the browser tab, the `Examples` link
 reaches the inline shelf, clicking any proof opens the `<dialog>` lightbox with
 `1:1 pixels` zoom, the mobile menu fits at 390 px and its download CTA sits at
 the bottom, and the desktop nav still reads as one row.
-Poke Little Pierre in the stage, the claim, the proof shelf, the zero ledger,
-the installation notes, the closing band and the corner badge: each gives a
-line, a hop or duck and a spray of ink, and the corner badge steps aside at the
-byline. With Reduce motion on, the tickers stand still and a poke still shows
-its line.
+Poke Little Pierre in the stage, the claim, the proof shelf and the closing
+band: each gives a line and a small hop or duck. With Reduce motion on, a poke
+still shows its line.
 
 Serve with a Range-capable server: Python's `http.server` ignores `Range`, so
 the video cannot seek and the stage will look frozen.
