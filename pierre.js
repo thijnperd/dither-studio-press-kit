@@ -71,8 +71,8 @@
     }
 
     gsap.fromTo(say,
-      { scale: 0.8, y: y + 10 },
-      { scale: 1, y: y, duration: 0.28, ease: 'back.out(2.2)', overwrite: 'auto' });
+      { scale: 0.94, y: y + 8 },
+      { scale: 1, y: y, duration: 0.24, ease: 'expo.out', overwrite: 'auto' });
     sayTimer = window.setTimeout(function () {
       gsap.to(say, { autoAlpha: 0, y: y - 8, duration: 0.28, ease: 'power2.in' });
     }, 1650);
@@ -120,16 +120,16 @@
     if (kind === 'peek') {
       gsap.timeline({ onComplete: done })
         .to(art, { yPercent: 22, duration: 0.13, ease: 'power2.in' })
-        .to(art, { yPercent: -5, duration: 0.32, ease: 'back.out(2)' })
-        .to(art, { yPercent: 0, duration: 0.45, ease: 'elastic.out(1, 0.5)' });
+        .to(art, { yPercent: -4, duration: 0.26, ease: 'expo.out' })
+        .to(art, { yPercent: 0, duration: 0.34, ease: 'power2.out' });
       return;
     }
 
     gsap.timeline({ onComplete: done })
       .to(art, { scaleY: 0.86, scaleX: 1.08, duration: 0.12, ease: 'power2.in', transformOrigin: '50% 100%' })
-      .to(art, { y: -22, rotate: -7, scaleX: 0.96, scaleY: 1.06, duration: 0.22, ease: 'power3.out' })
-      .to(art, { y: 0, rotate: 5, duration: 0.28, ease: 'bounce.out' })
-      .to(art, { rotate: 0, scaleX: 1, scaleY: 1, duration: 0.36, ease: 'elastic.out(1, 0.5)' });
+      .to(art, { y: -20, rotate: -6, scaleX: 0.96, scaleY: 1.05, duration: 0.22, ease: 'expo.out' })
+      .to(art, { y: 0, rotate: 3, duration: 0.28, ease: 'power2.out' })
+      .to(art, { rotate: 0, scaleX: 1, scaleY: 1, duration: 0.3, ease: 'power2.out' });
   }
 
   taps.forEach(function (btn) {

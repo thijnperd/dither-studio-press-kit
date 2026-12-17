@@ -8,7 +8,7 @@ manager, no server. GitHub Pages serves this folder as it is.
 
 **Repo name:** the site lives in `dither-studio-press-kit`, the name that plays on the app's own press: it names the launch film, the browser demo and the proof catalogue.
 
-The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5` and neon yellow `#EDFF45`. The film and feature plates run as blue duotone, the console features sit on a pale sheet, and the proof sheet keeps its full-colour plates with neon registration offsets. Little Pierre, the blue painter, is the new mascot; the page closes with him on ice paper and the share cards use the same blue duotone.
+The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5` and neon yellow `#EDFF45`. The film and feature plates run as blue duotone, the console features sit on a pale sheet, and the proof sheet keeps its full-colour plates on ice paper. Little Pierre, the blue painter, is the new mascot; the page closes with him on ice paper and the share cards use the same blue duotone.
 
 ## What is here
 
@@ -16,7 +16,7 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
 |---|---|
 | `index.html` | The page: the poster-first film, the on-demand web demo, the Layers &amp; Object Detection and feature plates, the 24-package plugin catalogue, the proof shelf and inline examples library, the native `<dialog>` proof lightbox, the offline ledger, the installation sheet, the 1.0.2 download band, Little Pierre's poke spots, and the share-card meta tags |
 | `style.css` | The site's palette, to the hex: cobalt ground `#0808F2`, deep blue `#0505C8`, ice `#F5F5F5`, neon yellow `#EDFF45`; also the pale feature sheet with blue-duotone console plates, the proof sheet, the specimen-wall examples, the mobile menu, the pixelated cursor loupe, the native `<dialog>` lightbox, the installation notes and the Little Pierre taps and speech bubble |
-| `site.js` | The scroll stage and its two-stage deferred film (`intro` then `rest`), the scrollspy section state, the scroll reveals, the GSAP layer, the mobile menu, the stored reduce-motion switch, the pixelated proof loupe, the rail's arrow controls and live count, the native `<dialog>` proof lightbox, and the loader that opens the existing web demo on request |
+| `site.js` | The scroll stage and its two-stage deferred film (`intro` then `rest`), the scrollspy section state, the GSAP layer, the mobile menu, the stored reduce-motion switch (which keeps the reading position), the pixelated proof loupe, the rail's arrow controls and live count, the native `<dialog>` proof lightbox, and the loader that opens the existing web demo on request |
 | `pierre.js` | Little Pierre's GSAP layer: gentle idle motion and the poke reactions with press-room lines |
 | `assets/mark-64.png` | The film's mark, the God from *The Creation of Adam*, at 64 px: the masthead logo, in the rounded tile the close card gives it |
 | `assets/mark-192.png` | The same mark at 192 px, as the Apple touch icon |
@@ -82,7 +82,7 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
   ```
 - **The proof sheet is the second room.** After the blue film and the pale
   feature sheet, the proofs print on ice paper: oversized catalogue numbers and
-  a sideways rail of six curated proofs with hard neon offsets. Each proof opens in a native `<dialog>`
+  a sideways rail of six curated proofs with soft paper shadows. Each proof opens in a native `<dialog>`
   lightbox with `1:1 pixels` nearest-neighbour zoom, previous/next navigation,
   light-dismiss (`closedby="any"` with pointer-bounds fallback), and a raw file
   link. A pixelated cursor loupe follows a fine pointer over the curated rail.
@@ -109,8 +109,8 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
   plugin effects), 13 tone maps, 25 built-in presets (plus 23 pack recipes),
   and 24 bundled plugin packages.
 - **The 404 carries the same print-room idea.** A missing plate is a blank
-  sheet: a misregistered ice 404, a blue proof frame, a note and one way back.
-  It is public and `noindex`.
+  sheet: an ice 404 with a neon misregistration plate, a blue proof frame, a
+  note and one way back. It is public and `noindex`.
 - **The web demo is the real app.** The demo section opens the web build from
   <https://thijnperd.github.io/dither-studio/> in an iframe when *Start the
   press* is used on a wide screen. The frame adds `?embed=1`, so the console
@@ -124,9 +124,10 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
   masthead carries a `Reduce motion` switch beside the section links. Turning it
   on stores `reduce`; turning it off stores `full` over the system preference.
   Either state unpins the stage into a readable list, hides the video, and
-  leaves every caption in the flow. The choice survives a reload and is read in
-  the head before the page paints; the switch reloads so the stage resets
-  cleanly.
+  leaves every caption in the flow. The still poster is cropped so the headline
+  and actions stay in the first screen. The choice survives a reload and is read
+  in the head before the page paints; the switch keeps the reading position
+  across its reload so the stage resets cleanly.
 - **Little Pierre sits in a few spots.** He peeks from the stage corner, the
   claim, the proof shelf and the closing band. Every copy is a button: a poke
   makes him hop or duck and shows a press-room line, which is also announced
@@ -155,8 +156,12 @@ ones that are the design.
 # a copy-pattern scanner (installed at ~/.claude/skills/kill-ai-slop)
 node ~/.claude/skills/kill-ai-slop/scripts/scan.mjs .
 
-# the design detector from Impeccable
+# the design detector from Impeccable, on source and on the rendered pages
 npx impeccable detect --json index.html 404.html
+npx impeccable detect --json http://localhost:3000/
+npx impeccable detect --json --viewport 390x844 http://localhost:3000/
+npx impeccable detect --json http://localhost:3000/404.html
+npx impeccable detect --json --viewport 390x844 http://localhost:3000/404.html
 ```
 
 The copy scanner flags only deliberate design elements: the paper dot texture
@@ -166,11 +171,9 @@ data. The three gradient exceptions already carry scoped ignore comments in
 `style.css`: the spotlight over the film, the scrim beneath the type and the
 demo veil.
 
-`impeccable` exits 0 with zero contrast or text-size warnings and only the
-waived `hard-offset-shadow` advisories on `index.html` and `404.html`: those
-are the proof sheet's neon registration offsets, kept on purpose rather than
-neutralised. The brand faces, ice paper and clamp-padding waivers live in
-`.impeccable/config.json`.
+`impeccable` exits 0 with no findings on `index.html` and `404.html`, both as
+source and as rendered pages at desktop and 390 × 844. The brand faces and
+clamp-padding waivers live in `.impeccable/config.json`.
 
 ## The copy, and why it reads like this
 
@@ -189,20 +192,24 @@ The rules are Emil Kowalski's ([emilkowal.ski](https://emilkowal.ski), the
 
 - An animation has to explain something. The film scrub, the caption changes,
   the pointer demonstration and the press feedback do; scroll-triggered fades on
-  every heading do not, so they were removed, along with the counting numbers.
-- The words never wait on animation. The Little Pierre layer adds GSAP idle
-  motion and poke reactions, but every heading and paragraph stays readable
+  every heading do not, so they were removed, along with the counting numbers
+  and the scroll-reveal gating.
+- The words never wait on animation. No heading, paragraph or plate is hidden
+  for a reveal; the only GSAP work is the film scrub and Little Pierre's idle
+  motion and poke reactions, and every heading and paragraph stays readable
   even if GSAP never arrives.
 - Under 300 ms for interface motion: presses 120–160 ms, section jumps 600 ms
   because they are navigation.
 - Strong curves, not the built-in easings: `cubic-bezier(0.23, 1, 0.32, 1)` for
-  entries and colour, `cubic-bezier(0.77, 0, 0.175, 1)` for on-screen movement.
+  entries and colour, `cubic-bezier(0.77, 0, 0.175, 1)` for on-screen movement,
+  and exponential ease-out for Little Pierre's poke instead of bounce or elastic.
 - `transform`, `opacity` and colour only; hover styles sit behind
   `@media (hover: hover) and (pointer: fine)`; every pressable element answers
   with `scale(0.98)`.
 - `prefers-reduced-motion` still unpins the stage into a readable list. The
-  stored motion switch overrides the system preference in either direction; the
-  film's encode is deferred until the intro actually starts.
+  stored motion switch overrides the system preference in either direction and
+  keeps the reading position across its reload; the film's encode is deferred
+  until the intro actually starts.
 
 ## The film's source
 
@@ -251,8 +258,9 @@ reaches the inline shelf, clicking any proof opens the `<dialog>` lightbox with
 `1:1 pixels` zoom, the mobile menu fits at 390 px and its download CTA sits at
 the bottom, and the desktop nav still reads as one row.
 Poke Little Pierre in the stage, the claim, the proof shelf and the closing
-band: each gives a line and a small hop or duck. With Reduce motion on, a poke
-still shows its line.
+band: each gives a line and a small hop or duck. With Reduce motion on, the
+headline and actions sit in the first screen, the motion switch keeps your
+place, and a poke still shows its line.
 
 Serve with a Range-capable server: Python's `http.server` ignores `Range`, so
 the video cannot seek and the stage will look frozen.
