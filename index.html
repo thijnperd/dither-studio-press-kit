@@ -6,26 +6,30 @@
 <meta name="color-scheme" content="dark">
 <title>Dither Studio: the press, the film, the proof</title>
 <meta name="description" content="A dithering press for Windows and macOS, with the web build running in the browser. 47 algorithms, 30 palettes, layers with object detection, 24 plugin packages, text mode and video. It runs offline.">
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#0808F2">
 <meta name="author" content="Thijn Köhne">
-<link rel="canonical" href="https://thijnperd.github.io/Dither-studio_publicity/">
+<link rel="canonical" href="https://thijnperd.github.io/dither-studio-press-kit/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dither Studio">
 <meta property="og:title" content="Dither Studio">
 <meta property="og:description" content="Every mark placed by an algorithm. 47 of them, 30 palettes, object-detection layers, 24 plugin packages, text mode and video. Try the web demo in the page.">
-<meta property="og:url" content="https://thijnperd.github.io/Dither-studio_publicity/">
-<meta property="og:image" content="https://thijnperd.github.io/Dither-studio_publicity/assets/poster.jpg">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Two hands from The Creation of Adam, dissolving into a dither.">
+<meta property="og:url" content="https://thijnperd.github.io/dither-studio-press-kit/">
+<meta property="og:image" content="https://thijnperd.github.io/dither-studio-press-kit/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dither Studio share card: a blue duotone of The Creation of Adam behind the line Let there be pixels.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://thijnperd.github.io/Dither-studio_publicity/assets/poster.jpg">
-<meta name="twitter:image:alt" content="Two hands from The Creation of Adam, dissolving into a dither.">
+<meta name="twitter:title" content="Dither Studio">
+<meta name="twitter:description" content="Every mark placed by an algorithm. 47 of them, 30 palettes, object-detection layers, 24 plugin packages, text mode and video. Try the web demo in the page.">
+<meta name="twitter:image" content="https://thijnperd.github.io/dither-studio-press-kit/assets/og.jpg">
+<meta name="twitter:image:alt" content="Dither Studio share card: a blue duotone of The Creation of Adam behind the line Let there be pixels.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="image" href="assets/poster.jpg" fetchpriority="high" media="(orientation: landscape)">
 <link rel="preload" as="image" href="assets/film-phone-poster.jpg" fetchpriority="high" media="(orientation: portrait)">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/InstrumentSans-var.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/InstrumentSerif-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Oswald-var.woff2" crossorigin>
 <script>
   /* .motion is what allows the stylesheet to hold the page's type back for its
      reveal. It is set here, in the head, so nothing is ever painted visible and
@@ -54,7 +58,7 @@
 <link rel="apple-touch-icon" href="assets/mark-192.png">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dither Studio","author":{"@type":"Person","name":"Thijn Köhne"},"applicationCategory":"GraphicsApplication","operatingSystem":"Windows, macOS","softwareVersion":"1.0.2","description":"An offline dithering press: 47 algorithms, 30 built-in palettes, object-detection layers, 24 plugin packages, text mode, still animation and video, drawing every mark from a palette's own entries.","url":"https://thijnperd.github.io/Dither-studio_publicity/","downloadUrl":"https://github.com/thijnperd/dither-studio/releases/latest","image":"https://thijnperd.github.io/Dither-studio_publicity/assets/poster.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dither Studio","author":{"@type":"Person","name":"Thijn Köhne"},"applicationCategory":"GraphicsApplication","operatingSystem":"Windows, macOS","softwareVersion":"1.0.2","description":"An offline dithering press: 47 algorithms, 30 built-in palettes, object-detection layers, 24 plugin packages, text mode, still animation and video, drawing every mark from a palette's own entries.","url":"https://thijnperd.github.io/dither-studio-press-kit/","downloadUrl":"https://github.com/thijnperd/dither-studio/releases/latest","image":"https://thijnperd.github.io/dither-studio-press-kit/assets/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
 </script>
 </head>
 <body class="no-js">
@@ -100,14 +104,23 @@
     <!-- The whole film, drawn only when the playhead passes the intro's end. -->
     <video class="stage__video" id="scrubvideo-rest" width="1280" height="720" data-part="rest" preload="none"
            muted playsinline disablepictureinpicture aria-hidden="true"></video>
+    <div class="stage__tint" aria-hidden="true"></div>
     <div class="stage__scrim" aria-hidden="true"></div>
     <div class="stage__spot" aria-hidden="true"></div>
     <a class="stage__skip" id="skip-intro" data-skip-film href="#claim">Skip to the product <span aria-hidden="true">↓</span></a>
+    <button class="pierre-tap pierre-tap--stage" type="button" data-pierre="dithered" aria-label="Poke Little Pierre, watching the film from the corner" title="Poke Little Pierre">
+      <img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" decoding="async" alt="">
+    </button>
 
     <div class="beats" id="beats">
       <div class="beat beat--title">
+        <p class="beat__eyebrow">Dither Studio 1.0.2 / Windows and macOS</p>
         <h1>Let there be pixels.</h1>
         <p class="beat__lede">A press that takes a painting, a photograph or a video and rebuilds it out of one palette’s marks.</p>
+        <div class="beat__actions">
+          <a class="hero__primary" href="#press">Try the press <span aria-hidden="true">→</span></a>
+          <a class="hero__secondary" href="https://github.com/thijnperd/dither-studio/releases/latest"><span class="js-platform">Download for Windows</span> <span aria-hidden="true">↓</span></a>
+        </div>
         <p class="stage__device">Desktop app for Windows and macOS. It does not run on phones or tablets.</p>
       </div>
       <div class="beat">
@@ -151,7 +164,25 @@
       <p class="claim__fine">Windows and macOS. The build is unsigned, so the system asks once. It draws the same with the cable out.</p>
     </div>
     <p class="device-note">Dither Studio is a desktop app for Windows and macOS. It does not run on phones or tablets; the web demo is a browser preview.</p>
+    <button class="pierre-tap pierre-tap--claim" type="button" data-pierre="dithered" aria-label="Poke Little Pierre, the painter beside the download" title="Poke Little Pierre">
+      <img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">
+    </button>
   </section>
+
+  <div class="paper-band">
+
+  <div class="pierre-marquee pierre-marquee--paper" aria-hidden="true">
+    <div class="pierre-marquee__track" data-pierre-marquee="forward">
+      <div class="pierre-marquee__group">
+        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
+        <span class="pierre-marquee__item">Mind the registration.</span>
+        <span class="pierre-marquee__item">One more proof.</span>
+        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
+        <span class="pierre-marquee__item">That edge has opinions.</span>
+        <span class="pierre-marquee__item">Clean pull.</span>
+      </div>
+    </div>
+  </div>
 
   <section class="demo" id="press" aria-labelledby="demo-title" data-demo data-state="idle" tabindex="-1">
     <div class="demo__head">
@@ -190,7 +221,7 @@
       <p data-reveal>Every object layer and the background hold their own algorithm, palette, tone grade, effects stack, glow, opacity and feather, including No dither to leave the original painting behind a dithered figure. A dedicated Full image layer runs post-mask effects across the whole composite, and exports save clean without the mask overlay.</p>
     </div>
     <figure class="panel__figure">
-      <img src="assets/shot-layers.png" alt="Dither Studio desktop window in Layers mode: Oedipus and the Sphinx with three detected object layers dithered in Blueprint, C64 and Game Boy over the untouched original painting background, with the Layers panel open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <div class="panel__shot"><img src="assets/shot-layers.png" alt="Dither Studio desktop window in Layers mode: Oedipus and the Sphinx with three detected object layers dithered in Blueprint, C64 and Game Boy over the untouched original painting background, with the Layers panel open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip></div>
       <figcaption>Layers &amp; Object Detection. Each subject carries its own press settings; the background stays on Original image.</figcaption>
     </figure>
   </section>
@@ -202,7 +233,7 @@
       <p data-reveal>Export writes the grid as plain text, one line per row, which is a format that survives being pasted anywhere.</p>
     </div>
     <figure class="panel__figure">
-      <img src="assets/shot-text.png" alt="Text mode: the proof printed as ASCII characters on dark ink, with the Type panel ramp and cell size controls open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <div class="panel__shot"><img src="assets/shot-text.png" alt="Text mode: the proof printed as ASCII characters on dark ink, with the Type panel ramp and cell size controls open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip></div>
       <figcaption>Text mode on the same painting. The grid is the proof, and the .txt export is that grid.</figcaption>
     </figure>
   </section>
@@ -214,7 +245,7 @@
       <p data-reveal>For flat areas that need more tones than the palette has, the mixing plans alternate between entries so the average lands where it should. A flat 128 reads as 128 from a metre away.</p>
     </div>
     <figure class="panel__figure">
-      <img src="assets/shot-mono.png" alt="Riemersma error diffusion in 1-bit black and white at pixel size 3, with the Ink panel open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <div class="panel__shot"><img src="assets/shot-mono.png" alt="Riemersma error diffusion in 1-bit black and white at pixel size 3, with the Ink panel open on the right." width="2010" height="1323" loading="lazy" decoding="async" data-clip></div>
       <figcaption>A two-ink proof. The tone survives the reduction, which is the whole job.</figcaption>
     </figure>
   </section>
@@ -226,7 +257,7 @@
       <p data-reveal>Animate the Still opens a 1 to 12 second timeline over any picture, with tracks across eleven settings and four eases. Recording and still takes both export as seekable WebM files with their real duration written into the container.</p>
     </div>
     <figure class="panel__figure">
-      <img src="assets/shot-video.png" alt="Animate the Still timeline in the Amber CRT preset: a dithered amber proof with Strength and Seed drift tracks in the Motion panel and the transport bar beneath the canvas." width="2010" height="1323" loading="lazy" decoding="async" data-clip>
+      <div class="panel__shot"><img src="assets/shot-video.png" alt="Animate the Still timeline in the Amber CRT preset: a dithered amber proof with Strength and Seed drift tracks in the Motion panel and the transport bar beneath the canvas." width="2010" height="1323" loading="lazy" decoding="async" data-clip></div>
       <figcaption>Animate the Still over an Amber CRT proof. Eleven animatable parameters and seekable WebM export.</figcaption>
     </figure>
   </section>
@@ -275,6 +306,8 @@
     </div>
   </section>
 
+  </div>
+
   <section class="proofs" id="proofs" aria-labelledby="proofs-title" tabindex="-1">
     <div class="proofs__inner">
     <div class="proofs__head">
@@ -296,6 +329,9 @@
         <h3>One press, many readings.</h3>
         <p>Six selected proofs, every mark placed by the engine. Click any plate to inspect it at full size; <a href="#examples">the full shelf is below</a>.</p>
       </div>
+      <button class="pierre-tap pierre-peek-tap pierre-tap--proofs" type="button" data-pierre="peek" aria-label="Poke Little Pierre, peeking over the proof shelf" title="Poke Little Pierre">
+        <span class="pierre-tap__crop"><img src="assets/Mascot/mascot-undithered-peeking.png" width="2720" height="1530" loading="lazy" decoding="async" alt=""></span>
+      </button>
       <div class="proofs__controls" data-rail-controls hidden>
         <button type="button" data-rail-prev aria-controls="proofs-rail" aria-label="Previous proof">←</button>
         <span class="proofs__count" data-rail-count>01 / 06</span>
@@ -377,7 +413,7 @@
             <span class="examples__tally-num" id="shelf-count">…</span>
             <span class="examples__tally-label" id="shelf-count-note">reading the folder</span>
           </p>
-          <p>Every still and clip in <code>examples/</code> appears here, the 1.0 plates leading the shelf, with no list to keep in step. <a href="https://github.com/thijnperd/Dither-studio_publicity/tree/main/examples">Open the folder</a>.</p>
+          <p>Every still and clip in <code>examples/</code> appears here, the 1.0 plates leading the shelf, with no list to keep in step. <a href="https://github.com/thijnperd/dither-studio-press-kit/tree/main/examples">Open the folder</a>.</p>
         </div>
       </div>
       <div class="examples__bar">
@@ -401,17 +437,33 @@
       <p class="visually-hidden" id="shelf-live" aria-live="polite"></p>
       <p class="examples__status" id="shelf-status">Reading the shelf…</p>
       <noscript>
-        <p class="examples__status">The shelf is read by a script, which your browser has turned off. The files are in <a href="https://github.com/thijnperd/Dither-studio_publicity/tree/main/examples">the examples folder</a>.</p>
+        <p class="examples__status">The shelf is read by a script, which your browser has turned off. The files are in <a href="https://github.com/thijnperd/dither-studio-press-kit/tree/main/examples">the examples folder</a>.</p>
       </noscript>
     </section>
     </div>
   </section>
+
+  <div class="pierre-marquee pierre-marquee--between" aria-hidden="true">
+    <div class="pierre-marquee__track" data-pierre-marquee="reverse">
+      <div class="pierre-marquee__group">
+        <span class="pierre-marquee__item">One more proof.</span>
+        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
+        <span class="pierre-marquee__item">Every mark is a decision.</span>
+        <span class="pierre-marquee__item">Clean pull.</span>
+        <span class="pierre-marquee__item pierre-marquee__item--name"><img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">Little Pierre</span>
+        <span class="pierre-marquee__item">Mind the registration.</span>
+      </div>
+    </div>
+  </div>
 
   <section class="facts" aria-labelledby="facts-title">
     <div class="facts__inner">
       <div class="facts__head">
         <h2 id="facts-title" class="facts__title" data-clip>No accounts.<br>No uploads.<br>No tracking.</h2>
         <p class="facts__lede" data-reveal>The installer is the whole press. It opens on your machine and saves to your disk.</p>
+        <button class="pierre-tap pierre-peek-tap pierre-tap--facts" type="button" data-pierre="peek" aria-label="Poke Little Pierre, peeking up in the zero ledger" title="Poke Little Pierre">
+          <span class="pierre-tap__crop"><img src="assets/Mascot/mascot-undithered-peeking.png" width="2720" height="1530" loading="lazy" decoding="async" alt=""></span>
+        </button>
       </div>
       <div class="facts__row">
         <div class="fact" data-reveal>
@@ -443,6 +495,9 @@
     <div class="asks__inner">
       <div class="asks__head">
         <h2 id="asks-title" data-clip>Before you install</h2>
+        <button class="pierre-tap pierre-tap--asks" type="button" data-pierre="dithered" aria-label="Poke Little Pierre, the painter beside the installation notes" title="Poke Little Pierre">
+          <img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">
+        </button>
       </div>
       <ol class="asks__list">
         <li data-reveal>
@@ -479,6 +534,33 @@
     </div>
     <p class="take__fine" data-reveal>There is no server in this product. The installed app checks GitHub for SHA-256 verified updates, reads the plugin catalogue with a bundled offline fallback, imports the Lospec palette you ask for, and otherwise works from your disk; the web demo above loads only when you start it.</p>
     <p class="device-note">Desktop app only: Windows and macOS. It does not run on phones or tablets.</p>
+  </section>
+
+  <section class="pierre" aria-labelledby="pierre-title">
+    <div class="pierre__inner">
+      <div class="pierre__copy">
+        <p class="pierre__eyebrow">Little Pierre / the painter in the shop</p>
+        <h2 id="pierre-title" data-clip>Meet Little Pierre.</h2>
+        <p class="pierre__lede" data-reveal>The new painter at the press. He mixes the colours and checks the proofs. Through Dither Studio he is rebuilt in blue inks, with his beret, apron and brush kept.</p>
+      </div>
+      <figure class="pierre__plate" data-reveal>
+        <div class="pierre__frame" data-impeccable-ignore="hard-offset-shadow">
+          <span class="pierre__bar">Little Pierre / dithered</span>
+          <div class="pierre__frame-body">
+            <img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="Little Pierre, the blue painter in a dark beret and paint-splattered apron, dithered in blue inks with a brush in his hand.">
+            <button class="pierre__tap" type="button" data-pierre="dithered" aria-label="Poke Little Pierre, the dithered painter" title="Poke Little Pierre"></button>
+          </div>
+        </div>
+        <figcaption><b>Dithered.</b> Every mark on Little Pierre is one of the palette’s own inks.</figcaption>
+      </figure>
+    </div>
+    <figure class="pierre__peek">
+      <div class="pierre__peek-crop">
+        <img src="assets/Mascot/mascot-undithered-peeking.png" width="2720" height="1530" loading="lazy" decoding="async" alt="Little Pierre, undithered, peeking up from the bottom edge with his blue head and two white eyes.">
+        <button class="pierre__tap" type="button" data-pierre="peek" aria-label="Poke Little Pierre, peeking over the sheet" title="Poke Little Pierre"></button>
+      </div>
+      <figcaption><b>Undithered.</b> Little Pierre peeks over the bottom of the sheet.</figcaption>
+    </figure>
   </section>
 
 </main>
@@ -525,9 +607,19 @@
   </div>
 </dialog>
 
+<div class="press-progress" data-press-progress aria-hidden="true"></div>
+<div class="pierre-splats" data-pierre-splats aria-hidden="true"></div>
+<div class="pierre-say" data-pierre-say aria-hidden="true"></div>
+<p class="visually-hidden" data-pierre-live aria-live="polite"></p>
+
+<button class="pierre-buddy" type="button" data-pierre="buddy" aria-label="Poke Little Pierre, the painter in the corner" title="Poke Little Pierre">
+  <img src="assets/Mascot/mascot-dither-studio-dithered.png" width="760" height="960" loading="lazy" decoding="async" alt="">
+</button>
+
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="site.js"></script>
 <script defer src="examples/examples.js"></script>
+<script defer src="pierre.js"></script>
 </body>
 </html>
