@@ -32,7 +32,8 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
 | `assets/shot-layers.png` | The v1.0.2 desktop window in Layers &amp; Object Detection mode at 2010 × 1323 |
 | `assets/shot-console.png`, `assets/shot-text.png`, `assets/shot-mono.png`, `assets/shot-video.png` | Real captures of the v1.0.2 desktop window across Press, Type, Ink and Animate the Still |
 | `assets/proof-*.png` | Proofs from the app's own engine |
-| `assets/Mascot/` | Little Pierre, the new mascot: `mascot-dither-studio-dithered.png` (760 × 960, dithered in blue), `mascot-peeking-dithered.png` (2720 × 1536, the peeking painter dithered in the same blue inks) and `mascot-undithered-peeking.png` (2720 × 1530, the undithered source), all transparent PNGs, shown in the Little Pierre band and reused as poke buttons |
+| `assets/Mascot/new/` | Little Pierre, the new mascot: 19 undithered poses (hello, laptop, peeking, dither-studio, artist, study, reading and more) plus the style sheet, transparent PNGs |
+| `assets/Mascot/dithered/` | The same 19 poses dithered to Little Pierre's own 32-ink palette (blue ramp, ice white, paint accents) at a coarse pixel grid; the site uses `mascot-hello.png` in the stage, `mascot-laptop.png` in the claim, `mascot-peeking.png` on the proof shelf and over the closing sheet, and `mascot-dither-studio.png` as the band plate |
 | `404.html` | The missing-plate not-found page: giant ice 404 on cobalt, neon misregistration, blue proof frame, notes |
 | `404.css` | The 404's blue styles and its pixelated pointer loupe |
 | `examples/` | The shelf's 33 files, `manifest.json`, `captions.json` and the local-first + GitHub-merged loader; `examples/index.html` redirects old links to `#examples` |
@@ -100,7 +101,7 @@ The site now wears the electric-blue press identity: cobalt `#0808F2`, deep blue
   build caveats, SHA-256 update verification and file sizes. The closing
   download band carries the 1.0.2 download and release notes link. Little
   Pierre, the painter in the shop, closes the sheet: a dithered plate sits
-  beside the copy, and the dithered Little Pierre peeks over the bottom edge.
+  beside the copy, and a dithered Little Pierre peeks over the bottom edge.
   A one-line byline closes the page.
 - **The counts** above the shelf match the engine and desktop catalogues: 47
   algorithms (including No dither), 30 built-in palettes (plus 25 inspired
