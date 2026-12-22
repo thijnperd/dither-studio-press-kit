@@ -1,5 +1,5 @@
 /* Missing plate · Dither Studio.
-   A 404 printed in electric blue: an ice numeral with a neon misregistration, a
+   A 404 printed in charcoal: an ice numeral with a neon misregistration, a
    dark proof frame that covers part of it, and a loupe that lets a fine
    pointer look for the proof that was never pulled. */
 
@@ -52,13 +52,13 @@
 }
 
 :root {
-  --paper: #0808F2;
-  --ink: #F5F5F5;
-  --void: #0505C8;
-  --press: #0606D8;
-  --ivory: #F5F5F5;
-  --lapis: #EDFF45;
-  --lapis-deep: #EDFF45;
+  --paper: #0e1016;
+  --ink: #efece4;
+  --void: #151922;
+  --press: #1c202c;
+  --ivory: #efece4;
+  --lapis: #99b5ee;
+  --lapis-deep: #99b5ee;
   --muted: rgba(245, 245, 245, 0.74);
   --edge: rgba(245, 245, 245, 0.24);
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -92,7 +92,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--lapis); color: #05053A; }
+::selection { background: var(--lapis); color: #0b0d12; }
 
 a { color: var(--ink); }
 

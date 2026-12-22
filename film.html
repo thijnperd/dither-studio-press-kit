@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Dither Studio | Original scroll film</title>
+<meta name="theme-color" content="#0e1016">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="assets/poster.jpg" fetchpriority="high" media="(orientation: landscape)">
+<link rel="preload" as="image" href="assets/film-phone-poster.jpg" fetchpriority="high" media="(orientation: portrait)">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/InstrumentSans-var.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/InstrumentSerif-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Oswald-var.woff2" crossorigin>
+<script>
+  /* A stored motion choice wins over the system preference. The choice is read
+     before the page paints, so the film and the still fallback never flash the
+     wrong mode. */
+  (function () {
+    var root = document.documentElement;
+    var key = 'dither:motion';
+    var stored = null;
+    try { stored = window.localStorage.getItem(key); } catch (error) {}
+    if (stored !== 'reduce' && stored !== 'full') stored = null;
+    root.classList.add('js');
+    var reduce = stored ? stored === 'reduce'
+      : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.setAttribute('data-motion', reduce ? 'reduce' : 'full');
+  })();
+</script>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/mark-192.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body class="no-js">
+
+<a class="skip" data-skip-film href="./">Back to the press kit</a>
+
+<header class="masthead" data-menu-open="false">
+  <a class="masthead__mark" href="#stage" aria-label="Dither Studio, back to the film">
+    <img class="masthead__logo" src="assets/mark-64.png" alt="" width="64" height="64" decoding="async">
+    <span class="masthead__word">Dither Studio</span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="menu-toggle__label">Menu</span>
+  </button>
+  <nav class="masthead__nav" id="site-menu" aria-label="Film">
+    <a href="./">Press kit</a>
+    <a href="./#press">Web demo</a>
+    <button class="motion-toggle" type="button" data-motion-toggle role="switch" aria-checked="false" title="Reloads the page">
+      <span class="motion-toggle__label">Reduce motion</span>
+      <span class="motion-toggle__track" aria-hidden="true"><span class="motion-toggle__thumb"></span></span>
+    </button>
+    <div class="masthead__foot">
+      <p class="masthead__note">Desktop app for Windows and macOS. It does not run on phones or tablets.</p>
+      <a class="masthead__take js-platform" href="https://github.com/thijnperd/dither-studio/releases/latest">Download for Windows</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="stage" id="stage" aria-label="The film, driven by scroll" tabindex="-1">
+    <video class="stage__video" id="scrubvideo" width="1280" height="720"
+           data-poster-phone="assets/film-phone-poster.jpg"
+           data-intro-src="assets/film-intro-scrub.mp4"
+           data-intro-phone-src="assets/film-phone-intro-scrub.mp4"
+           data-src="assets/film-scrub.mp4" preload="none" muted playsinline
+           disablepictureinpicture aria-hidden="true"></video>
+    <!-- The whole film, drawn only when the playhead passes the intro's end. -->
+    <video class="stage__video" id="scrubvideo-rest" width="1280" height="720" data-part="rest" preload="none"
+           muted playsinline disablepictureinpicture aria-hidden="true"></video>
+    <a class="stage__skip" id="skip-intro" data-skip-film href="./">Back to the press kit <span aria-hidden="true">↗</span></a>
+    <button class="pierre-tap pierre-tap--stage" type="button" data-pierre="dithered" aria-label="Poke Little Pierre, waving from the corner of the film" title="Poke Little Pierre">
+      <img src="assets/Mascot/dithered/mascot-hello.png" width="348" height="516" decoding="async" alt="">
+    </button>
+
+    <div class="beats" id="beats">
+      <div class="beat beat--title">
+        <h1>Let there be pixels.</h1>
+        <p class="beat__lede">A press that takes a painting, a photograph or a video and rebuilds it out of one palette’s marks.</p>
+        <div class="beat__actions">
+          <a class="hero__primary" href="./#press">Try the web demo <span aria-hidden="true">→</span></a>
+          <a class="hero__secondary" href="https://github.com/thijnperd/dither-studio/releases/latest"><span class="js-platform">Download for Windows</span> <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="stage__device">Desktop app for Windows and macOS. It does not run on phones or tablets.</p>
+      </div>
+      <div class="beat">
+        <h2>Two hands, one gap.</h2>
+        <p>The film opens on the Creation of Adam, close enough that the fingers are the whole frame.</p>
+      </div>
+      <div class="beat">
+        <h2>Then a pixel.</h2>
+        <p>It lands in the gap and grows by doubling, on the grid it will live on.</p>
+      </div>
+      <div class="beat">
+        <h2>A screen goes over it.</h2>
+        <p>The dither spreads from that point as sixteen-pixel marks and resolves to four.</p>
+      </div>
+      <div class="beat">
+        <h2>Gods, rebuilt.</h2>
+        <p>Three paintings from the app’s own library, each through a different algorithm.</p>
+      </div>
+      <div class="beat">
+        <h2>The press.</h2>
+        <p>The real console, and the same proof printed as characters instead of pixels.</p>
+      </div>
+      <div class="beat">
+        <h2>Many readings.</h2>
+        <p>One painting, two screens. The average tone holds and the grain changes.</p>
+      </div>
+    </div>
+
+    <p class="stage__hint" id="hint">Scroll, and the film runs with you</p>
+  </section>
+
+  <p class="film-return"><a href="./">Return to the Dither Studio press kit</a></p>
+</main>
+<div class="pierre-say" data-pierre-say aria-hidden="true"></div>
+<p class="visually-hidden" data-pierre-live aria-live="polite"></p>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="site.js"></script>
+<script defer src="pierre.js"></script>
+</body>
+</html>

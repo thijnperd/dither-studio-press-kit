@@ -1,5 +1,5 @@
 /* Dither Studio publicity site.
-   The page opens on the film. Scroll is the only control surface: no player, no
+   On film.html, scroll is the only control surface: no player, no
    timeline, no readout, and the film under the type is the app's own dither.
    Reduced motion and save-data get the poster and the captions in flow; a phone
    gets the portrait encode and scrubs with the same scroll. */
@@ -22,6 +22,18 @@
   } catch (error) {}
 
   var $ = function (id) { return document.getElementById(id); };
+  var comparison = document.querySelector('.comparison input');
+  if (comparison) {
+    var showOriginal = function () {
+      var amount = comparison.value + '%';
+      comparison.parentElement.style.setProperty('--split', amount);
+      comparison.setAttribute('aria-valuetext', amount + ' original');
+    };
+    comparison.hidden = false;
+    comparison.addEventListener('input', showOriginal);
+    showOriginal();
+  }
+
   var DURATION = 40;          /* seconds of film */
   var STAGE_SCREENS = 4;      /* viewport-heights of scroll the film runs over */
   var MOTION_KEY = 'dither:motion';
@@ -47,7 +59,7 @@
   /* a phone can hold this: the stage pins and the scroll is the playhead there
      too. Only a visitor who asked for less motion, or who is on a metered
      connection, still gets the poster. */
-  var canScrub = hasScroll && !reduce && !thrifty;
+  var canScrub = !!video && hasScroll && !reduce && !thrifty;
   var mode = canScrub ? 'scrub' : 'still';
 
   if (stage) stage.setAttribute('data-mode', mode);
@@ -111,9 +123,7 @@
   }
 
   function ensureFull(time) {
-    /* A skip is a promise not to fetch the film: the jump to the claim runs the
-       scroll trigger's last frame (progress 1), and without this the full
-       encode would be requested by the very act of leaving. */
+    /* Avoid loading the full film as a visitor leaves the archive. */
     if (!rest || !filmStarted || filmSkipped) return;
     if (time >= INTRO_SECONDS - 1) {
       if (!rest.getAttribute('src')) {
@@ -334,8 +344,8 @@
     el.textContent = platformLabel;
   });
 
-  /* the sizes are facts from the 1.0.2 release (bump with desktop/package.json):
-     Windows 108 MB, macOS 124 MB on Apple silicon and 128 MB on Intel. The
+  /* the sizes are facts from the 1.6.0 release (bump with desktop/package.json):
+     Windows 113 MB, macOS 130 MB on Apple silicon and 134 MB on Intel. The
      markup carries the Windows figure; only a Mac needs a different one. */
   if (isPhone) {
     Array.prototype.forEach.call(document.querySelectorAll('.js-meta'), function (el) {
@@ -343,50 +353,37 @@
     });
   } else if (isMac) {
     Array.prototype.forEach.call(document.querySelectorAll('.js-meta'), function (el) {
-      el.textContent = 'Version 1.0.2 · 124 to 128 MB · free';
+      el.textContent = 'Version 1.6.0 · 124 to 134 MB · free';
     });
   }
 
   /* ================= which section are we in ================= */
 
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.masthead__nav a:not(.masthead__take)'));
-  var supportsScrollTargetGroup = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('scroll-target-group: auto');
-
-  if (supportsScrollTargetGroup) {
-    var syncTargetCurrent = function () {
-      var activeLink = document.querySelector('.masthead__nav a:target-current');
-      navLinks.forEach(function (link) {
-        if (link === activeLink) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    };
-    syncTargetCurrent();
-    document.addEventListener('scrollend', syncTargetCurrent, { passive: true });
-  } else if ('IntersectionObserver' in window) {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var hash = '#' + entry.target.id;
-        navLinks.forEach(function (link) {
-          /* 'location', not 'page': this marks the section being read, not the page */
-          if (link.getAttribute('href') === hash) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-
-    ['stage', 'press', 'layers', 'plugins', 'proofs', 'examples', 'take'].forEach(function (id) {
-      var section = $(id);
-      if (section) seen.observe(section);
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var activeSection;
+  function markSection() {
+    var current = '';
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= 96) current = '#' + section.id;
+    });
+    if (activeSection === current) return;
+    activeSection = current;
+    navLinks.forEach(function (link) {
+      if (link.getAttribute('href') === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   }
+  markSection();
+  window.addEventListener('scroll', markSection, { passive: true });
+  window.addEventListener('resize', markSection);
 
   /* ================= the masthead menu ================= */
 
   var masthead = document.querySelector('.masthead');
   var menuToggle = document.querySelector('.menu-toggle');
   var menuNav = $('site-menu');
-  var menuMedia = window.matchMedia('(max-width: 960px)');
+  var menuMedia = window.matchMedia('(max-width: 1080px)');
 
   if (masthead && menuToggle && menuNav) {
     var menuLabel = menuToggle.querySelector('.menu-toggle__label');

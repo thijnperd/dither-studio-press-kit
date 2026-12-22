@@ -1,0 +1,22 @@
+Dither Studio 1.6.0
+By Thijn Köhne · Windows and macOS · Free
+
+Dither Studio is a desktop app for turning images and video into dithered graphics. Artists can isolate subjects, give each layer its own palette and pattern, and compare recipes before exporting a still, a text grid or a WebM clip. Projects stay on the computer.
+
+The desktop edition includes 47 algorithm choices including No dither, plus five more with Chapbook Press. It includes 30 palettes and 26 built-in recipes.
+
+Press kit and trailer
+https://thijnperd.github.io/dither-studio-press-kit/
+
+Release and installers
+https://github.com/thijnperd/dither-studio/releases/tag/v1.6.0
+
+Web demo
+https://thijnperd.github.io/dither-studio/
+
+Image credits
+Desktop screenshots show Gustave Moreau’s Oedipus and the Sphinx and Michelangelo’s The Creation of Adam. The paintings are in the public domain. See the project credits for sources.
+https://github.com/thijnperd/dither-studio/blob/v1.6.0/SOURCES.md
+
+Project licence
+https://github.com/thijnperd/dither-studio/blob/v1.6.0/LICENSE
