@@ -2603,3 +2603,11 @@ html[data-motion="reduce"] .motion-toggle__thumb {
   }
 }
 
+
+.archive-note { margin: 0 0 1.2rem; }
+.builds { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.3rem; max-width: 32rem; }
+.asks__list code { overflow-wrap: anywhere; }
+#mp4 .panel__shot { display: block; }
+#mp4 .slug { color: var(--lapis); display: block; margin-bottom: 1rem; }
+.asks__list a { color: var(--ink); }
+#mp4 a, .cover p a, .take__lede a { color: var(--lapis); text-underline-offset: .2em; }

@@ -1,7 +1,7 @@
 # Dither Studio · press kit
 
 [Open the press kit](https://thijnperd.github.io/dither-studio-press-kit/) or
-[download the v1.6.0 assets](assets/Dither-Studio-1.6.0.zip). GitHub Pages serves
+[download the v1.7.0 assets](assets/Dither-Studio-1.7.0.zip). GitHub Pages serves
 these files directly from the root of `main`.
 
 The cover compares Gustave Moreau’s painting with an actual Bayer 8×8 print
@@ -15,7 +15,7 @@ blue and warm paper colours come from its desktop theme tokens.
 | `index.html` | Press downloads, trailer, live demo, features, proof shelf, installation notes and Little Pierre |
 | `film.html` | The original 40-second scroll film, with portrait and reduced-motion versions |
 | `style.css` | Shared type, colours, layout, responsive navigation, lightbox and loupe |
-| `assets/Dither-Studio-1.6.0.zip` | Six screenshots, the SVG and PNG marks, and the plain-text fact sheet |
+| `assets/Dither-Studio-1.7.0.zip` | Seven screenshots, a test MP4, SVG and PNG marks and the plain-text fact sheet (2.9 MB) |
 | `assets/trailer.mp4` | Silent 20-second v1.6.0 trailer at 1280 × 720 and 24 fps |
 
 | `site.js` | The scroll stage and its two-stage deferred film (`intro` then `rest`), the scrollspy section state, the GSAP layer, the mobile menu, the stored reduce-motion switch (which keeps the reading position), the pixelated proof loupe, the rail's arrow controls and live count, the native `<dialog>` proof lightbox, and the loader that opens the existing web demo on request |
@@ -30,8 +30,8 @@ blue and warm paper colours come from its desktop theme tokens.
 | `assets/poster.jpg` | Its landscape poster frame, used as the stage's first frame |
 | `assets/og.jpg` | 1200 × 630 share card with the Moreau print |
 | `assets/film-phone-poster.jpg` | The portrait poster, used by a portrait stage and its still fallback |
-| `assets/shot-webdemo.png` | Browser console, 1600 × 1000 |
-| `assets/shot-*.png` | The other five captures show the desktop workspace, layers, two inks, type and video |
+| `assets/shot-webdemo.png` | v1.6.0 browser console, 1600 × 1000 |
+| `assets/shot-*.png` | Five other v1.6.0 captures show the desktop workspace, layers, two inks, type and video |
 
 | `assets/proof-*.png` | Proofs from the app's own engine |
 | `assets/Mascot/new/` | Little Pierre, the new mascot: 19 undithered poses (hello, laptop, peeking, dither-studio, artist, study, reading and more) plus the style sheet, transparent PNGs |
@@ -40,6 +40,14 @@ blue and warm paper colours come from its desktop theme tokens.
 
 | `examples/` | The shelf's 33 files, `manifest.json`, `captions.json` and the local-first + GitHub-merged loader; `examples/index.html` redirects old links to `#examples` |
 
+## Desktop export proof
+
+[GitHub v1.7.0](https://github.com/thijnperd/dither-studio/releases/tag/v1.7.0) ships Windows installer and portable EXEs, Mac DMGs for Apple silicon and Intel, and a Linux x86_64 AppImage. The itch.io downloads remain at v1.6.0. Keep the six v1.6.0 captures, silent trailer, original scroll film and older ZIP intact.
+
+[Set up external FFmpeg](https://github.com/thijnperd/dither-studio/blob/v1.7.0/desktop/GUIDE.md#8-clips-webcams-and-recording) with libx264 and AAC. Put both ffmpeg and ffprobe on PATH and restart. In the tagged desktop app use File ▸ Open Clip…, Motion at 15 fps, then Export MP4…. The first audio track is copied if AAC or converted to AAC. Silent clips stay silent. Preview and WebM recording (including the web demo) are silent.
+
+`assets/shot-mp4.png` shows the saved status for `assets/print.mp4`, exported from four seconds of FFmpeg testsrc2 (480 × 270 at 24 fps) with a quiet 440 Hz test signal. Check with `ffprobe -hide_banner assets/print.mp4` for H.264 and AAC.
+
 ## Updating the kit
 
 Keep the screenshots, fact sheet, byte sizes, structured data and release links in sync.
@@ -47,7 +55,7 @@ Rebuild the ZIP from the assets directory after changing any of the bundled file
 
 ```sh
 cd assets
-zip -X Dither-Studio-1.6.0.zip shot-*.png mark.svg mark-192.png mark-64.png dither-studio.txt
+zip -X Dither-Studio-1.7.0.zip print.mp4 shot-*.png mark.svg mark-192.png mark-64.png dither-studio.txt
 ```
 
 The [trailer project](https://github.com/thijnperd/dither-studio/blob/main/publicity/TRAILER.md)
@@ -112,8 +120,8 @@ ffmpeg -i dither-studio-launch.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264
   lightbox while keeping its raw file URL for new-tab or middle-click opening;
   `examples/index.html` redirects old links to `#examples`.
 - **Installation notes** cover privacy, build caveats, SHA-256 update
-  verification and file sizes. The download band links to the v1.6.0
-  release notes and the latest builds. Little
+  verification and file sizes. The download band links to the v1.7.0
+  release notes and matching builds. Little
   Pierre, the painter in the shop, closes the sheet: a dithered plate sits
   beside the copy, and a dithered Little Pierre peeks over the bottom edge.
   A one-line byline closes the page.
@@ -147,7 +155,7 @@ ffmpeg -i dither-studio-launch.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264
   `assets/film-phone-scrub.mp4`, so the paintings keep their composition instead
   of being cropped from a 16:9 frame. The portrait poster is the first frame
   while the film loads and the still fallback when it does not. The phone also
-  gets a visible note that the installed app is for Windows and macOS, not a
+  gets a visible note that the installed app is for Windows, macOS and Linux x86_64, not a
   phone or tablet. Reduced motion and save-data still get the poster and the
   captions in flow, with no video requested.
 
@@ -227,8 +235,7 @@ node publicity/render-mograph.js --phone --notext  # 1080 × 1920 master
 # lines above
 ```
 
-Re-render it whenever the app's interface changes, or the film will show a
-window that no longer exists. If the scene times move, update the caption
+Preserve the original film as a historical view. If the scene times move, update the caption
 timing in `site.js`; the section jumps follow the page, not the film.
 
 ## Deploying

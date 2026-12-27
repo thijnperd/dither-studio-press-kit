@@ -335,25 +335,18 @@
      or the mobile CTA offers a macOS download */
   var isPhone = /iPhone|iPad|iPod|Android/i.test(ua)
     || (navigator.maxTouchPoints > 1 && /Mac/i.test(ua));
-  var isMac = !isPhone && /Mac/i.test(ua);
-  var platformLabel = isPhone ? 'Get the desktop app'
-    : isMac ? 'Download for macOS'
-    : /Windows/i.test(ua) ? 'Download for Windows'
-    : 'See the releases';
-  Array.prototype.forEach.call(document.querySelectorAll('.js-platform'), function (el) {
-    el.textContent = platformLabel;
-  });
-
-  /* the sizes are facts from the 1.6.0 release (bump with desktop/package.json):
-     Windows 113 MB, macOS 130 MB on Apple silicon and 134 MB on Intel. The
-     markup carries the Windows figure; only a Mac needs a different one. */
-  if (isPhone) {
-    Array.prototype.forEach.call(document.querySelectorAll('.js-meta'), function (el) {
-      el.textContent = 'Windows and macOS · free';
-    });
-  } else if (isMac) {
-    Array.prototype.forEach.call(document.querySelectorAll('.js-meta'), function (el) {
-      el.textContent = 'Version 1.6.0 · 124 to 134 MB · free';
+  // Link straight to a build only when the platform is unambiguous.
+  var build = !isPhone && /Windows/i.test(ua) ? 'Setup-1.7.0.exe'
+    : !isPhone && /Linux x86_64/i.test(ua) ? 'x86_64.AppImage' : '';
+  var link = build && document.querySelector('.builds a[href$="' + build + '"]');
+  if (link) {
+    document.getElementById('download').href = link.href;
+    document.querySelector('.js-platform').textContent = 'Download ' + link.textContent;
+    document.querySelector('.js-meta').textContent = 'Version 1.7.0 · ' +
+      (build === 'Setup-1.7.0.exe' ? '113' : '119') + ' MB · free';
+  } else if (!isPhone && /Mac/i.test(ua)) {
+    document.querySelectorAll('.js-platform').forEach(function (el) {
+      el.textContent = 'Choose a Mac build';
     });
   }
 
