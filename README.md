@@ -1,7 +1,7 @@
 # Dither Studio · press kit
 
 [Open the press kit](https://thijnperd.github.io/dither-studio-press-kit/) or
-[download the v1.7.0 assets](assets/Dither-Studio-1.7.0.zip). GitHub Pages serves
+[download the v1.8.0 assets](assets/Dither-Studio-1.8.0.zip). GitHub Pages serves
 these files directly from the root of `main`.
 
 The cover compares Gustave Moreau’s painting with an actual Bayer 8×8 print
@@ -15,9 +15,8 @@ blue and warm paper colours come from its desktop theme tokens.
 | `index.html` | Press downloads, trailer, live demo, features, proof shelf, installation notes and Little Pierre |
 | `film.html` | The original 40-second scroll film, with portrait and reduced-motion versions |
 | `style.css` | Shared type, colours, layout, responsive navigation, lightbox and loupe |
-| `assets/Dither-Studio-1.7.0.zip` | Seven screenshots, a test MP4, SVG and PNG marks and the plain-text fact sheet (2.9 MB) |
+| `assets/Dither-Studio-1.8.0.zip` | Ten screenshots, a test MP4, SVG and PNG marks and the plain-text fact sheet (3.9 MB) |
 | `assets/trailer.mp4` | Silent 20-second v1.6.0 trailer at 1280 × 720 and 24 fps |
-
 | `site.js` | The scroll stage and its two-stage deferred film (`intro` then `rest`), the scrollspy section state, the GSAP layer, the mobile menu, the stored reduce-motion switch (which keeps the reading position), the pixelated proof loupe, the rail's arrow controls and live count, the native `<dialog>` proof lightbox, and the loader that opens the existing web demo on request |
 | `pierre.js` | Little Pierre's GSAP layer: gentle idle motion and the poke reactions with press-room lines |
 | `assets/mark-64.png` | The film's mark, the God from *The Creation of Adam*, at 64 px: the masthead logo, in the rounded tile the close card gives it |
@@ -32,19 +31,32 @@ blue and warm paper colours come from its desktop theme tokens.
 | `assets/film-phone-poster.jpg` | The portrait poster, used by a portrait stage and its still fallback |
 | `assets/shot-webdemo.png` | v1.6.0 browser console, 1600 × 1000 |
 | `assets/shot-*.png` | Five other v1.6.0 captures show the desktop workspace, layers, two inks, type and video |
-
 | `assets/proof-*.png` | Proofs from the app's own engine |
 | `assets/Mascot/new/` | Little Pierre, the new mascot: 19 undithered poses (hello, laptop, peeking, dither-studio, artist, study, reading and more) plus the style sheet, transparent PNGs |
 | `assets/Mascot/dithered/` | The same 19 poses dithered to Little Pierre's own 32-ink palette (blue ramp, ice white, paint accents) at a coarse pixel grid; the site uses `mascot-hello.png` in the stage, `mascot-laptop.png` in the claim, `mascot-peeking.png` on the proof shelf and over the closing sheet, and `mascot-dither-studio.png` as the band plate |
 | `404.html`, `404.css` | Missing plate with a pixel loupe and return link |
-
 | `examples/` | The shelf's 33 files, `manifest.json`, `captions.json` and the local-first + GitHub-merged loader; `examples/index.html` redirects old links to `#examples` |
+
+## Release captures
+
+The three 1340 × 880 PNGs below come from the Electron app at the
+[v1.8.0 tag](https://github.com/thijnperd/dither-studio/tree/v1.8.0)
+(`ba26ace62010642b4c9707d891ce2ae2681ad5c6`). Start on Moreau with
+Bayer 8×8 and Sweetie 16.
+
+- `shot-motion.png` shows Motion → Compare anchors and noise on the moving tile.
+- `shot-contact-sheet.png` shows the nine prints with brightness as the axis.
+- `shot-ink-trap.png` shows the changed pixels for a one-pixel spread.
+
+Use File → Plugin Manager to install either print tool from the bundled
+catalogue. Keep work-in-progress UI captures outside the published archive.
+The v1.7.0 MP4 proof below documents the earlier export release.
 
 ## Desktop export proof
 
-[GitHub v1.7.0](https://github.com/thijnperd/dither-studio/releases/tag/v1.7.0) ships Windows installer and portable EXEs, Mac DMGs for Apple silicon and Intel, and a Linux x86_64 AppImage. The itch.io downloads remain at v1.6.0. Keep the six v1.6.0 captures, silent trailer, original scroll film and older ZIP intact.
+[GitHub v1.8.0](https://github.com/thijnperd/dither-studio/releases/tag/v1.8.0) ships Windows installer and portable EXEs, Mac DMGs for Apple silicon and Intel, and a Linux x86_64 AppImage. The itch.io downloads remain at v1.6.0. Keep the six v1.6.0 captures, silent trailer, original scroll film and earlier ZIPs intact.
 
-[Set up external FFmpeg](https://github.com/thijnperd/dither-studio/blob/v1.7.0/desktop/GUIDE.md#8-clips-webcams-and-recording) with libx264 and AAC. Put both ffmpeg and ffprobe on PATH and restart. In the tagged desktop app use File ▸ Open Clip…, Motion at 15 fps, then Export MP4…. The first audio track is copied if AAC or converted to AAC. Silent clips stay silent. Preview and WebM recording (including the web demo) are silent.
+[Set up external FFmpeg](https://github.com/thijnperd/dither-studio/blob/v1.8.0/desktop/GUIDE.md#8-clips-webcams-and-recording) with libx264 and AAC. Put both ffmpeg and ffprobe on PATH and restart. In v1.7.0 use File ▸ Open Clip…, Motion at 15 fps, then Export MP4…. The first audio track is copied if AAC or converted to AAC. Silent clips stay silent. Preview and WebM recording (including the web demo) are silent.
 
 `assets/shot-mp4.png` shows the saved status for `assets/print.mp4`, exported from four seconds of FFmpeg testsrc2 (480 × 270 at 24 fps) with a quiet 440 Hz test signal. Check with `ffprobe -hide_banner assets/print.mp4` for H.264 and AAC.
 
@@ -55,7 +67,7 @@ Rebuild the ZIP from the assets directory after changing any of the bundled file
 
 ```sh
 cd assets
-zip -X Dither-Studio-1.7.0.zip print.mp4 shot-*.png mark.svg mark-192.png mark-64.png dither-studio.txt
+zip -X Dither-Studio-1.8.0.zip print.mp4 shot-*.png mark.svg mark-192.png mark-64.png dither-studio.txt
 ```
 
 The [trailer project](https://github.com/thijnperd/dither-studio/blob/main/publicity/TRAILER.md)
@@ -120,14 +132,14 @@ ffmpeg -i dither-studio-launch.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264
   lightbox while keeping its raw file URL for new-tab or middle-click opening;
   `examples/index.html` redirects old links to `#examples`.
 - **Installation notes** cover privacy, build caveats, SHA-256 update
-  verification and file sizes. The download band links to the v1.7.0
+  verification and file sizes. The download band links to the v1.8.0
   release notes and matching builds. Little
   Pierre, the painter in the shop, closes the sheet: a dithered plate sits
   beside the copy, and a dithered Little Pierre peeks over the bottom edge.
   A one-line byline closes the page.
 - The desktop totals cover 47 built-in algorithm choices and five more with
   Chapbook Press, 30 built-in palettes and 25 add-on palettes, 25 effects,
-  13 tone maps, 26 built-in recipes and 34 bundled plugin packages.
+  13 tone maps, 26 built-in recipes and 36 bundled plugin packages.
 
 - **The web demo is the real app.** The demo section opens the web build from
   <https://thijnperd.github.io/dither-studio/> in an iframe when *Start the

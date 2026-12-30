@@ -1,33 +1,39 @@
-Dither Studio 1.7.0
+Dither Studio 1.8.0
 By Thijn Köhne · Windows, macOS and Linux x86_64 · Free
 
 Dither Studio is a desktop app for turning images and video into dithered graphics. Artists can isolate subjects, give each layer its own palette and pattern, and compare recipes before exporting a still, a text grid, a silent WebM or an MP4 with sound. Projects stay on the computer.
 
 The desktop edition includes 47 algorithm choices including No dither, plus five more with Chapbook Press. It includes 30 palettes and 26 built-in recipes.
 
+New in v1.8.0 · 27 December 2026
+For clips and webcams, keep an Ordered or Stochastic pattern fixed to the screen or match a known pan or rotation manually. One transform applies across the frame. Temporal noise is independent. Scrub files of known duration by frame and export a paused frame as PNG.
+
+On desktop, Ink Trap spreads or chokes a shared ink edge and saves a positive. Contact Sheet makes a labelled grid of three algorithms at three tone settings. File > Plugin Manager offers 36 packages (23 tools, five palette packs and eight recipe packs). File > Switch Plugin… searches enabled plugins by name, purpose or category.
+https://github.com/thijnperd/dither-studio/blob/v1.8.0/desktop/GUIDE.md#ink-trap-and-contact-sheet
+
 Desktop MP4 export
 Install FFmpeg separately with libx264 and AAC encoders. Put ffmpeg and ffprobe on PATH and restart the app. Choose File > Open Clip…, set frame rate and temporal dither in Motion, then Export MP4… to a different file.
 The full clip renders as H.264 at working size (up to 720 px on the long side). The first audio track is copied if AAC and converted to AAC otherwise. Silent clips stay silent. Preview is muted. WebM recording stays silent on desktop and in the browser and needs no FFmpeg.
-https://github.com/thijnperd/dither-studio/blob/v1.7.0/desktop/GUIDE.md#8-clips-webcams-and-recording
+https://github.com/thijnperd/dither-studio/blob/v1.8.0/desktop/GUIDE.md#8-clips-webcams-and-recording
 
 Press files
-shot-mp4.png shows v1.7.0 after saving print.mp4, a four-second test pattern with a quiet 440 Hz tone. The six other screenshots and silent trailer show v1.6.0. The original scroll film is separate. The ZIP includes the seven PNG screenshots, test clip, marks and this sheet.
+shot-motion.png, shot-contact-sheet.png and shot-ink-trap.png show the released v1.8.0 desktop app. shot-mp4.png shows v1.7.0 after saving print.mp4, a four-second test pattern with a quiet 440 Hz tone. The six other screenshots and silent trailer show v1.6.0. The original scroll film is separate. The ZIP includes the ten PNG screenshots, test clip, marks and this sheet.
 
 Press kit and trailer
 https://thijnperd.github.io/dither-studio-press-kit/
 
 Downloads
-Choose the Windows installer or portable EXE, or the Mac DMG for Apple silicon or Intel. On Linux x86_64 use chmod +x Dither-Studio-1.7.0-x86_64.AppImage and run the file. Download a new AppImage to update. The itch.io builds are v1.6.0.
+Choose the Windows installer or portable EXE, or the Mac DMG for Apple silicon or Intel. On Linux x86_64 use chmod +x Dither-Studio-1.8.0-x86_64.AppImage and run the file. Download a new AppImage to update. The itch.io builds are v1.6.0.
 
 Release notes, checksums and builds
-https://github.com/thijnperd/dither-studio/releases/tag/v1.7.0
+https://github.com/thijnperd/dither-studio/releases/tag/v1.8.0
 
 Web demo
 https://thijnperd.github.io/dither-studio/
 
 Image credits
 Desktop screenshots show Gustave Moreau’s Oedipus and the Sphinx and Michelangelo’s The Creation of Adam. The paintings are in the public domain. See the project credits for sources.
-https://github.com/thijnperd/dither-studio/blob/v1.7.0/SOURCES.md
+https://github.com/thijnperd/dither-studio/blob/v1.8.0/SOURCES.md
 
 Project licence
-https://github.com/thijnperd/dither-studio/blob/v1.7.0/LICENSE
+https://github.com/thijnperd/dither-studio/blob/v1.8.0/LICENSE

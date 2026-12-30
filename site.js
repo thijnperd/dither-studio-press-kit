@@ -336,14 +336,14 @@
   var isPhone = /iPhone|iPad|iPod|Android/i.test(ua)
     || (navigator.maxTouchPoints > 1 && /Mac/i.test(ua));
   // Link straight to a build only when the platform is unambiguous.
-  var build = !isPhone && /Windows/i.test(ua) ? 'Setup-1.7.0.exe'
+  var build = !isPhone && /Windows/i.test(ua) ? 'Setup-1.8.0.exe'
     : !isPhone && /Linux x86_64/i.test(ua) ? 'x86_64.AppImage' : '';
   var link = build && document.querySelector('.builds a[href$="' + build + '"]');
   if (link) {
     document.getElementById('download').href = link.href;
     document.querySelector('.js-platform').textContent = 'Download ' + link.textContent;
-    document.querySelector('.js-meta').textContent = 'Version 1.7.0 · ' +
-      (build === 'Setup-1.7.0.exe' ? '113' : '119') + ' MB · free';
+    document.querySelector('.js-meta').textContent = 'Version 1.8.0 · ' +
+      (build === 'Setup-1.8.0.exe' ? '113' : '119') + ' MB · free';
   } else if (!isPhone && /Mac/i.test(ua)) {
     document.querySelectorAll('.js-platform').forEach(function (el) {
       el.textContent = 'Choose a Mac build';
